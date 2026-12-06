@@ -43,3 +43,6 @@ Both devices should update. Shared codec runs before all nine existing transport
 
 ## v0.10 experimental transport update
 Four selectable media: acoustic, QuadColor, QR, flashlight (four intervals). Start Receiver dispatches to the selected medium. Acoustic uses five fixed frequency bands, 95 ms slots, addressed PING/READY, 48-byte chunks, missing-chunk requests and complete receipt response. Both phones must run v0.10 and match the band. Control responses are CRC checked but not cryptographically authenticated; do not treat them as proof of identity. Compact binary envelope for individual messages, legacy JSON for groups. Optical confirmation remains manual. Browser torch and QR decoder limitations remain. Physical testing required. Prior dictionary licensing caveat remains.
+
+## v0.12
+Stop-and-wait acoustic chunk ACK, longer turnaround, post-TX decoder reset; direct unencrypted letter tap code. QR camera remains active if decoder fails. Physical testing pending; dual tone and bundled QR decoder deferred.
