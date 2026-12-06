@@ -46,3 +46,6 @@ Four selectable media: acoustic, QuadColor, QR, flashlight (four intervals). Sta
 
 ## v0.12
 Stop-and-wait acoustic chunk ACK, longer turnaround, post-TX decoder reset; direct unencrypted letter tap code. QR camera remains active if decoder fails. Physical testing pending; dual tone and bundled QR decoder deferred.
+
+## v0.13 diagnostic field trial
+Hardware Lab: independently test camera, rear LED, static QR and QuadColor display. Screen tap code is an explicit unencrypted fallback. Acoustic chunks reduced to 12 bytes; existing modulation and ACK protocol retained. Both devices must update. QR decoder still needs initial internet access unless native BarcodeDetector supports QR. Hardware functionality is not verified on physical devices. Dual-tone modem, adaptive speed, offline QR decoder and full optical recovery remain deferred. Dictionary upstream licensing caveat remains.
