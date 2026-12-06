@@ -13,6 +13,7 @@ $('labQR').onclick=()=>{try{let q=new QRCode(-1,0);q.addData('RC01 TEST HELLO');
 let receiverStarting=false;
 for(const [id,video,read,active] of [['camera','optVideo','optRead',()=>opticalStream],['quadCamera','quadVideo','quadRead',()=>qs],['qrCamera','qrVideo','qrRead',()=>qrStream]]){
  const button=$(id),old=button.onclick;
+ if(typeof old!=='function'){hwLog('Missing receiver handler: '+id);continue;}
  button.onclick=async()=>{
   if(receiverStarting){hwLog('Camera startup already in progress');return}
   if(tx||sending){hwLog('Stop transmission before opening camera');return}
