@@ -1,3 +1,6 @@
+## v0.11 diagnostic patch
+Both devices must update. Acoustic uses alternating 16-tone banks, 120 ms slots, and separate handshake progress. Camera controls appear in header and Messages. QR camera starts before decoder loading. Physical tests pending.
+
 # RC-01 Messenger — experimental v0.5
 
 Upload these files to a GitHub repository root. In Settings > Pages select Deploy from a branch, main, / (root). Open the published HTTPS URL on both phones. Safari Share > Add to Home Screen is optional. No backend. Initial load needs internet; service worker caches the app.
