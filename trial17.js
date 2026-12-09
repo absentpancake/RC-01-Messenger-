@@ -1,0 +1,14 @@
+'use strict';
+// Shared, deterministic Simple framing. Control groups are outside coordinate alphabet.
+(function(root){
+const benchmark='THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG WITH 0123456789 AND A QUARTZ CRYSTAL';
+const rows=['ABCDEK','FGHIJ ','LMNOP','QRSTU','VWXYZ','12345','67890'], codes=['1','0','10','11','01','00','111'];
+const sync='1010',start='1100',end='0011';
+function crc(s){let c=65535;for(const b of new TextEncoder().encode(s)){c^=b<<8;for(let j=0;j<8;j++)c=((c<<1)^((c&32768)?4129:0))&65535;}return c;}
+function pair(ch){let r=rows.findIndex(x=>x.includes(ch));if(r<0)throw Error('Unsupported character');return [codes[r],codes[rows[r].indexOf(ch)]];}
+function frame(from,to,id,text){for(const x of [from,to,text])if(!/^[A-Z0-9 ]*$/.test(x))throw Error('Simple mode supports uppercase letters, digits and spaces');if(!from||!to||!text||from.length>24||to.length>24||text.length>255||!/^\d{8}$/.test(id))throw Error('Invalid frame fields');let body=id+String(from.length).padStart(2,'0')+String(to.length).padStart(2,'0')+String(text.length).padStart(3,'0')+from+to+text;return [...Array(5).fill(sync),start,...[...body+String(crc(body)).padStart(5,'0')].flatMap(pair),end];}
+function parser(onMessage,onEvent=()=>{}){let active=false,groups=[],seen=new Set();return g=>{if(g===start){active=true;groups=[];onEvent('start');return;}if(!active)return;if(g===end){active=false;try{if(groups.length%2)throw Error('Incomplete coordinate');let s='';for(let i=0;i<groups.length;i+=2){let ch=rows[codes.indexOf(groups[i])]?.[codes.indexOf(groups[i+1])];if(ch===undefined)throw Error('Invalid coordinate');s+=ch;}if(!/^\d{15}/.test(s))throw Error('Invalid header');let id=s.slice(0,8),f=+s.slice(8,10),t=+s.slice(10,12),n=+s.slice(12,15),body=s.slice(0,-5);if(!f||!t||!n||f>24||t>24||n>255||s.length!==20+f+t+n||!/^\d{5}$/.test(s.slice(-5))||crc(body)!==+s.slice(-5))throw Error('Length or checksum mismatch');let msg={id,from:s.slice(15,15+f),to:s.slice(15+f,15+f+t),text:s.slice(15+f+t,-5)};let key=msg.from+':'+id;if(seen.has(key)){onEvent('duplicate');return;}seen.add(key);onMessage(msg);onEvent('verified');}catch(e){onEvent('rejected: '+e.message);}return;}if(!codes.includes(g)||groups.length>=650){active=false;onEvent('signal lost / invalid group');return;}groups.push(g);};}
+function pulseReader(unit,onGroup){let on=false,edge=null,lastOff=null,group='';return (bright,now)=>{if(!on&&group&&lastOff!==null&&now-lastOff>=2.5*unit){onGroup(group);group='';}if(bright!==on){if(bright){edge=now;}else if(edge!==null){let d=(now-edge)/unit;if(d>=.55&&d<=2.6)group+=d<1.5?'1':'0';else{group='';onGroup('?');}lastOff=now;edge=null;}on=bright;}};}
+function duration(groups,u){return groups.reduce((sum,g)=>sum+[...g].reduce((n,b)=>n+(b==='1'?1:2),0)+g.length-1+3,0)*u;}
+const api={benchmark,frame,parser,pair,pulseReader,duration,crc};if(typeof module!=='undefined')module.exports=api;else root.RC17=api;
+})(globalThis);
