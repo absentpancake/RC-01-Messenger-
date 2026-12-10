@@ -9,3 +9,5 @@ Node tests passed: ten complete/late/interrupted/duplicate frame cases, corrupti
 
 ## 0.17.1
 Composer keyboard moved directly below text field. Both acoustic receiver buttons now route to the selected protocol; Simple receiver uses audio clock, tone purity and hysteresis with live meter. Synthetic pulse decoding passed at 50, 100, 150 and 200 ms. Physical testing outstanding.
+
+0.17.2: Removed duplicate receiver control and competing Simple label refresh. Syntax checks passed; physical device testing pending.
