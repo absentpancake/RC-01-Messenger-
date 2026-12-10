@@ -6,3 +6,6 @@ Simple mode adds custom QWERTY, numeric rows, short/long burst framing, five syn
 Benchmark preset and ten simulated parser tests, JSON export/import and basic browser print of both reports. Not automated ten physical transmissions; detailed hardware event capture, automatic speed calibration and report summary remain incomplete. Reports are held in memory until exported. Original profile/history storage retained; Simple messages are unencrypted and names must be representable as uppercase ASCII letters/digits/spaces. Simple protocol is incompatible with v0.16. Both devices need the same version.
 
 Node tests passed: ten complete/late/interrupted/duplicate frame cases, corruption rejection, synthetic timed pulse roundtrip. At 100 ms the benchmark frame is approximately 140 seconds before repeat; this does not meet speed goals. Do not use for operational or emergency communications. No physical device or browser runtime test performed.
+
+## 0.17.1
+Composer keyboard moved directly below text field. Both acoustic receiver buttons now route to the selected protocol; Simple receiver uses audio clock, tone purity and hysteresis with live meter. Synthetic pulse decoding passed at 50, 100, 150 and 200 ms. Physical testing outstanding.
