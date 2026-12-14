@@ -1,0 +1,1 @@
+0.17.4: Settings application updates, installed version, last successful check, automatic checks, manual check and user-confirmed reload. Future releases must update version.json, installed version, visible header, diagnostic version and service worker cache name. No local storage deletion. Physical browser update testing pending.
